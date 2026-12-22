@@ -1,0 +1,76 @@
+/* Asiri Law Firm Group — design tokens (single source of truth). */
+:root {
+  /* Colour: drawn from the logo's oxblood, on plum-black ink and warm bone */
+  --ink: #140c0e;
+  --ink-2: #1d1215;
+  --ink-3: #2a1a1e;
+  --oxblood: #5b222b;   /* exact logo colour */
+  --wine: #7b2f3b;
+  --mauve: #a8747c;     /* logo as it appears on white */
+  --blush: #dcbcb7;
+  --bone: #f4ede6;
+  --paper: #fbf7f2;
+  --sand: #c9a57f;      /* single warm metal accent, used sparingly */
+
+  /* Semantic (dark theme default; [data-theme] remaps) */
+  --bg: var(--ink);
+  --fg: var(--bone);
+  --muted: rgba(244, 237, 230, 0.62);
+  --rule: rgba(244, 237, 230, 0.16);
+  --accent: var(--blush);
+  --accent-strong: var(--sand);
+
+  /* Type */
+  --font-display: 'Cormorant Garamond', 'Alexandria', serif;
+  --font-body: 'IBM Plex Sans', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --display-weight: 500;
+  --display-lh: 1.02;
+  --display-track: -0.02em;
+  --fs-hero: clamp(2.9rem, 6.3vw, 6.6rem);
+  --fs-display: clamp(2.6rem, 7.4vw, 7.5rem);
+  --fs-h2: clamp(2.1rem, 4.6vw, 4.4rem);
+  --fs-h3: clamp(1.45rem, 2.2vw, 2.1rem);
+  --fs-statement: clamp(1.6rem, 3.5vw, 3.4rem);
+  --fs-lead: clamp(1.05rem, 1.25vw, 1.3rem);
+  --fs-body: 1rem;
+  --fs-small: 0.82rem;
+  --fs-label: 0.72rem;
+
+  /* Space (8pt-based fluid scale) */
+  --s-1: 0.5rem; --s-2: 1rem; --s-3: 1.5rem; --s-4: 2rem; --s-5: 3rem; --s-6: 4.5rem;
+  --s-sec: clamp(5rem, 11vw, 10.5rem);
+  --gutter: clamp(1.25rem, 4.5vw, 5rem);
+  --max: 92rem;
+
+  /* Shape & motion */
+  --radius: 2px;            /* near-square: precise, legal, not "app-like" */
+  --radius-pill: 999px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-fast: 0.25s; --t-med: 0.6s; --t-slow: 1.1s;
+}
+
+/* Arabic: geometric display face, looser leading, no negative tracking (it breaks joins) */
+:root:lang(ar) {
+  --font-display: 'Alexandria', 'Cormorant Garamond', sans-serif;
+  --font-body: 'IBM Plex Sans Arabic', 'IBM Plex Sans', system-ui, sans-serif;
+  --display-weight: 600;
+  --display-lh: 1.28;
+  --display-track: 0;
+  --fs-hero: clamp(2.3rem, 4.7vw, 5rem);
+  --fs-display: clamp(2.2rem, 5.6vw, 5.8rem);
+  --fs-h2: clamp(1.8rem, 3.6vw, 3.5rem);
+  --fs-statement: clamp(1.4rem, 2.8vw, 2.75rem);
+}
+
+[data-theme='light'] {
+  --bg: var(--bone); --fg: var(--ink);
+  --muted: rgba(20, 12, 14, 0.64); --rule: rgba(20, 12, 14, 0.16);
+  --accent: var(--oxblood); --accent-strong: var(--wine);
+}
+[data-theme='wine'] {
+  --bg: var(--oxblood); --fg: var(--bone);
+  --muted: rgba(244, 237, 230, 0.75); --rule: rgba(244, 237, 230, 0.25);
+  --accent: var(--blush); --accent-strong: var(--sand);
+}
