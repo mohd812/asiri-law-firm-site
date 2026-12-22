@@ -93,8 +93,8 @@
   const intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
   intro
     .to('.loader__line', { scaleY: 1, duration: 0.9, ease: 'power3.inOut' })
-    .to('.loader__logo', { opacity: 1, duration: 0.6 }, '-=0.35')
-    .to('.loader__logo', { opacity: 0, duration: 0.4 }, '+=0.25')
+    .fromTo('.loader__logo', { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.9 }, '-=0.35')
+    .to('.loader__logo', { opacity: 0, scale: 1.04, duration: 0.45 }, '+=0.5')
     .to('.loader__h', { xPercent: (i) => (i ? 101 : -101), duration: 1.2, ease: 'expo.inOut' }, '-=0.1')
     .to('.loader__line', { opacity: 0, duration: 0.3 }, '<0.5')
     .to('.pane .ln__i', { y: 0, duration: 1.2, stagger: 0.09 }, '<-0.1')

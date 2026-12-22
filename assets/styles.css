@@ -47,7 +47,7 @@ button { background: none; border: 0; cursor: pointer; padding: 0; }
 .loader__h { position: absolute; top: 0; bottom: 0; width: 50.1%; background: var(--ink); }
 .loader__h:nth-child(1) { left: 0; } .loader__h:nth-child(2) { right: 0; }
 .loader__line { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--blush); transform: scaleY(0); transform-origin: top; }
-.loader__logo { position: absolute; left: 50%; top: 50%; width: min(64vw, 26rem); aspect-ratio: 859/404; translate: -50% -50%; background: var(--blush); -webkit-mask: url(logo-mask.png) center/contain no-repeat; mask: url(logo-mask.png) center/contain no-repeat; opacity: 0; }
+.loader__logo { position: absolute; inset: 0; margin: auto; width: min(88vw, 48rem); aspect-ratio: 859/404; background: var(--blush); -webkit-mask: url(logo-mask.png) center/contain no-repeat; mask: url(logo-mask.png) center/contain no-repeat; opacity: 0; }
 .grain { position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .09; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 .spine { position: fixed; top: 0; bottom: 0; inset-inline-start: calc(var(--gutter) / 2); width: 1px; z-index: 40; background: rgba(168, 116, 124, .28); pointer-events: none; }
 .spine .dia { position: absolute; top: 0; left: 50%; width: 9px; height: 9px; margin: -4px; color: var(--mauve); transform: translateY(calc(var(--p, 0) * (100vh - 9px))) rotate(45deg); }
@@ -61,7 +61,7 @@ button { background: none; border: 0; cursor: pointer; padding: 0; }
 /* over the split hero the bar inverts against whichever side is beneath it */
 .nav.solid { mix-blend-mode: normal; color: var(--bone); background: rgba(20, 12, 14, .82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
 .nav__brand { display: flex; align-items: center; gap: .8rem; margin-inline-end: auto; }
-.mark { width: 2.5rem; aspect-ratio: 450/339; background: var(--blush); -webkit-mask: url(mark-mask.png) center/contain no-repeat; mask: url(mark-mask.png) center/contain no-repeat; }
+.mark { width: 3.4rem; aspect-ratio: 450/339; background: var(--blush); -webkit-mask: url(mark-mask.png) center/contain no-repeat; mask: url(mark-mask.png) center/contain no-repeat; }
 .nav__name { font: 400 .7rem/1 var(--font-mono); letter-spacing: .22em; text-transform: uppercase; opacity: .85; }
 .nav__links { display: flex; gap: 1.8rem; font-size: .92rem; }
 .nav__links a, .nav__lang { position: relative; opacity: .82; transition: opacity var(--t-fast); }
