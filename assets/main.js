@@ -1,9 +1,26 @@
 (() => {
-  // In-page links leave "#contact" etc. in the address, and a refresh then jumps to that section
-  // wherever you were. Drop the hash once it has done its job, so a refresh returns you to your place.
+  // In-page links scroll in script, so they add no "#contact" to the address (a refresh would jump
+  // there) and no extra Back-button steps. A hash that arrived with the link is dropped after it is used.
+  let lenis = null;
   const cleanHash = () => { if (location.hash) history.replaceState(null, '', location.pathname + location.search); };
-  document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) setTimeout(cleanHash, 0); });
   window.addEventListener('load', () => setTimeout(cleanHash, 1500));
+  // A refresh with a stale "#section" still in the address returns to where you were, not to that section.
+  try {
+    const navEntry = performance.getEntriesByType('navigation')[0];
+    if (location.hash && navEntry && navEntry.type === 'reload') {
+      cleanHash();
+      const y = +sessionStorage.getItem('y') || 0;
+      addEventListener('load', () => scrollTo(0, y));
+    }
+    addEventListener('pagehide', () => sessionStorage.setItem('y', String(Math.round(scrollY))));
+  } catch (err) { /* storage or timing API unavailable: nothing to correct */ }
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    const t = a && a.getAttribute('href').length > 1 && document.querySelector(a.getAttribute('href'));
+    if (!t) return;
+    e.preventDefault();
+    if (lenis) lenis.scrollTo(t); else t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  });
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const rtl = document.documentElement.dir === 'rtl';
@@ -15,7 +32,8 @@
   /* ----- audience state (business / individuals), shared by hero, tabs and intake ----- */
   const setAud = (a) => {
     document.body.dataset.aud = a;
-    $$('.chip[data-topic].on').forEach((c) => c.classList.remove('on'));
+    $$('.chip[data-topic].on').forEach((c) => { c.classList.remove('on'); c.setAttribute('aria-pressed', 'false'); });
+    $$('button[data-set-aud]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setAud === a)));
     if (hasGsap) ScrollTrigger.refresh();
   };
   $$('[data-set-aud]').forEach((el) => el.addEventListener('click', () => setAud(el.dataset.setAud)));
@@ -35,22 +53,32 @@
 
   /* ----- intake: compose a WhatsApp or email message from the visitor's choices ----- */
   const form = $('.form');
-  $$('.chip[data-topic]').forEach((c) => c.addEventListener('click', () => c.classList.toggle('on')));
+  $$('.chip[data-topic]').forEach((c) => { c.setAttribute('aria-pressed', 'false'); c.addEventListener('click', () => c.setAttribute('aria-pressed', String(c.classList.toggle('on')))); });
+  $$('button[data-set-aud]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setAud === document.body.dataset.aud)));
+  let via = 'wa'; // remembered from the click: older Safari has no event.submitter
+  $$('[data-via]', form).forEach((b) => b.addEventListener('click', () => { via = b.dataset.via; }));
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const via = e.submitter?.dataset.via || 'wa';
     const who = $(`.chip[data-set-aud="${document.body.dataset.aud}"]`, form).textContent;
     const topics = $$('.chip[data-topic].on', form).map((c) => c.textContent).join('، ');
     const text = [form.dataset.intro, who, topics, form.message.value.trim(), form.name.value.trim()].filter(Boolean).join('\n');
     const url = via === 'wa'
       ? `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(text)}`
       : `mailto:${form.dataset.mail}?subject=${encodeURIComponent(topics || who)}&body=${encodeURIComponent(text)}`;
-    window.open(url, via === 'wa' ? '_blank' : '_self', 'noopener');
+    // a new tab only where a mouse is in use; phones and in-app browsers ignore window.open
+    if (via === 'wa' && matchMedia('(hover: hover) and (pointer: fine)').matches) window.open(url, '_blank', 'noopener');
+    else location.href = url;
   });
 
   /* ----- mobile menu ----- */
   const burger = $('.nav__burger'), menu = $('#menu');
-  const toggleMenu = (open) => { menu.classList.toggle('open', open); burger.setAttribute('aria-expanded', String(open)); };
+  const toggleMenu = (open) => {
+    menu.classList.toggle('open', open); burger.setAttribute('aria-expanded', String(open));
+    document.documentElement.classList.toggle('menu-open', open);   // locks the page behind the menu
+    if (lenis) lenis[open ? 'stop' : 'start']();
+  };
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('open')) { toggleMenu(false); burger.focus(); } });
+  matchMedia('(min-width: 901px)').addEventListener?.('change', () => toggleMenu(false));
   burger.addEventListener('click', () => toggleMenu(!menu.classList.contains('open')));
   $$('a', menu).forEach((a) => a.addEventListener('click', () => toggleMenu(false)));
 
@@ -81,13 +109,15 @@
   addEventListener('scroll', onSteps, { passive: true });
   onSteps();
 
-  if (!motion) return; // everything below is enhancement; content is fully visible without it
-  document.documentElement.classList.add('js');
+  const root = document.documentElement;
+  if (!motion) { root.classList.remove('js'); return; } // everything below is enhancement; content is fully visible without it
+  root.classList.add('js');
+  try { // if any motion code fails in some browser, show the plain page instead of a covered one
   gsap.registerPlugin(ScrollTrigger);
 
   /* ----- smooth scroll on one clock with ScrollTrigger ----- */
   if (window.Lenis) {
-    const lenis = new Lenis({ anchors: true });
+    lenis = new Lenis();
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
@@ -125,10 +155,10 @@
   hero.addEventListener('pointerleave', () => { delete hero.dataset.focus; xTo(50); });
 
   /* ----- hero scroll-out: the hero holds, dims and its monogram letters part as the page rises over it ----- */
-  gsap.matchMedia().add('(min-width: 901px)', () => {
+  gsap.matchMedia().add('(min-width: 901px) and (min-height: 40rem)', () => {
     const st = { trigger: '.marquee', start: 'top bottom', end: 'top top', scrub: true };
     gsap.to(hero, { '--dim': 0.75, ease: 'none', scrollTrigger: st });
-    gsap.to('.pane__glyph', { scale: 1.25, ease: 'none', scrollTrigger: st });
+    gsap.fromTo('.pane__glyph', { scale: 1 }, { scale: 1.25, ease: 'none', immediateRender: false, scrollTrigger: st });
     gsap.to('.hero__line', { scaleY: 0, transformOrigin: 'top', ease: 'none', scrollTrigger: st });
   });
 
@@ -139,7 +169,7 @@
       $$('.h2[data-reveal], .h3[data-reveal], .lead[data-reveal]').forEach((el) => {
         el.removeAttribute('data-reveal');
         SplitText.create(el, {
-          type: 'lines', mask: 'lines', linesClass: 'sl', autoSplit: true,
+          type: 'lines', mask: 'lines', linesClass: 'sl', autoSplit: true, aria: 'none',
           onSplit: (self) => gsap.from(self.lines, { yPercent: 115, duration: 1.2, ease: 'expo.out', stagger: 0.1,
             scrollTrigger: { trigger: el, start: 'top 90%', once: true } }),
         });
@@ -154,6 +184,7 @@
     gsap.to('.marquee__t', { xPercent: 50 * dirX, repeat: -1, duration: 42, ease: 'none' }),
     gsap.to('.giant__t', { xPercent: 50 * dirX, repeat: -1, duration: 60, ease: 'none' }),
   ];
+  loops.forEach((tw) => tw.totalTime(tw.duration() * 100)); // head-room so they can also run backwards on scroll up
   const lean = gsap.quickTo('.marquee__g, .giant__t span', 'skewX', { duration: 0.5, ease: 'power3' });
   ScrollTrigger.create({
     onUpdate: (self) => {
@@ -166,7 +197,7 @@
 
   /* ----- image band opens from the centre line, like the logo ----- */
   $$('.band').forEach((b) => {
-    gsap.to(b, { clipPath: 'inset(0 0% 0 0%)', ease: 'none', scrollTrigger: { trigger: b, start: 'top 90%', end: 'top 35%', scrub: true } });
+    gsap.to(b, { '--clip': '0%', ease: 'none', scrollTrigger: { trigger: b, start: 'top 90%', end: 'top 35%', scrub: true } });
     gsap.to($('img', b), { scale: 1, ease: 'none', scrollTrigger: { trigger: b, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
 
@@ -196,7 +227,7 @@
   gsap.from('.footer__logo', { scale: 0.7, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.footer', start: 'top 95%', end: 'top 40%', scrub: true } });
 
   /* ----- scroll reveals ----- */
-  ScrollTrigger.batch('[data-reveal]', {
+  ScrollTrigger.batch(window.SplitText ? '[data-reveal]:not(.h2):not(.h3):not(.lead)' : '[data-reveal]', {
     start: 'top 88%', once: true,
     onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', stagger: 0.09 }),
   });
@@ -228,7 +259,7 @@
       });
       c.addEventListener('pointerleave', () => gsap.to(c, { rotateX: 0, rotateY: 0, duration: 0.9, ease: 'elastic.out(1, 0.5)' }));
     });
-    $$('.btn, .fab, .area__x').forEach((b) => {
+    $$('.btn, .fab').forEach((b) => {
       b.addEventListener('pointermove', (e) => {
         const r = b.getBoundingClientRect();
         gsap.to(b, { x: (e.clientX - r.left - r.width / 2) * 0.25, y: (e.clientY - r.top - r.height / 2) * 0.35, duration: 0.5 });
@@ -236,4 +267,5 @@
       b.addEventListener('pointerleave', () => gsap.to(b, { x: 0, y: 0, duration: 0.8, ease: 'elastic.out(1, 0.4)' }));
     });
   }
+  } catch (err) { root.classList.remove('js'); console.error(err); }
 })();

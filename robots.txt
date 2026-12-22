@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /design-system.html
+Sitemap: https://mohd812.github.io/asiri-law-firm-site/sitemap.xml
