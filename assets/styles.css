@@ -387,3 +387,9 @@ a.big:hover { background-size: 100% 1px; color: var(--blush); }
 .hero__eyebrow { top: 7rem; }
 .hero__line .dia:first-child { top: 6.4rem; }
 @media (max-width: 900px) { .mark { width: 4.2rem; } .pane, [dir='rtl'] .pane { padding-top: 6.5rem; } }
+
+/* About: short statement, with the detail beside it as a quiet paragraph */
+.lede { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--s-6); align-items: end; margin-block: var(--s-5) var(--s-6); }
+.lede .statement { margin: 0; max-width: 24ch; }
+.lede__p { margin: 0; max-width: 40ch; font-size: clamp(1.05rem, 1.35vw, 1.3rem); line-height: 1.8; color: var(--muted); padding-inline-start: var(--s-4); border-inline-start: 1px solid var(--accent); }
+@media (max-width: 900px) { .lede { grid-template-columns: 1fr; gap: var(--s-4); } }
