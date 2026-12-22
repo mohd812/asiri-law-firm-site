@@ -165,6 +165,17 @@
     gsap.to($('img', b), { scale: 1, ease: 'none', scrollTrigger: { trigger: b, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
 
+  /* ----- approach photos unveil upward, one after another, then drift ----- */
+  ScrollTrigger.batch('.shot', {
+    start: 'top 88%', once: true,
+    onEnter: (els) => gsap.to(els, { clipPath: 'inset(0% 0 0 0)', duration: 1.3, ease: 'expo.out', stagger: 0.12 }),
+  });
+  $$('.shot img').forEach((im) => gsap.fromTo(im, { yPercent: -6, scale: 1.14 }, { yPercent: 6, scale: 1.14, ease: 'none',
+    scrollTrigger: { trigger: im.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
+  $$('.approach li').forEach((li, i) => gsap.from($$('h3, p, .dia', li), { opacity: 0, y: 20, duration: 0.9, delay: 0.25 + i * 0.12, ease: 'expo.out',
+    scrollTrigger: { trigger: li, start: 'top 85%', once: true } }));
+  if ($('.impact__img')) gsap.fromTo('.impact__img', { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.impact', start: 'top bottom', end: 'bottom top', scrub: true } });
+
   /* ----- impact titles fill as they pass ----- */
   $$('.impact__list h3').forEach((h) => {
     gsap.to(h, { '--fill': '100%', ease: 'none', scrollTrigger: { trigger: h, start: 'top 85%', end: 'top 45%', scrub: true } });
@@ -195,6 +206,15 @@
     const cy = gsap.quickTo(cur, 'y', { duration: 0.35, ease: 'power3' });
     addEventListener('pointermove', (e) => { cur.classList.add('on'); cx(e.clientX); cy(e.clientY); });
     document.addEventListener('pointerover', (e) => cur.classList.toggle('big', !!e.target.closest('a, button, .pane')));
+    /* a photo follows the pointer along the practice list */
+    const peek = $('.peek'), peekImg = $('img', peek);
+    const px = gsap.quickTo(peek, 'x', { duration: 0.6, ease: 'power3' });
+    const py = gsap.quickTo(peek, 'y', { duration: 0.6, ease: 'power3' });
+    $$('.area__head').forEach((h) => {
+      h.addEventListener('pointerenter', () => { peekImg.src = peek.dataset.base + h.dataset.peek + '.jpg'; peek.classList.add('on'); });
+      h.addEventListener('pointermove', (e) => { px(e.clientX); py(e.clientY); });
+      h.addEventListener('pointerleave', () => peek.classList.remove('on'));
+    });
     $$('.card').forEach((c) => {
       c.addEventListener('pointermove', (e) => {
         const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;

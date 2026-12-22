@@ -330,7 +330,47 @@ a.big:hover { background-size: 100% 1px; color: var(--blush); }
 @media (max-width: 900px) {
   .nav { mix-blend-mode: normal; color: var(--bone); }
   .nav.hide { transform: none; }
-  .nav.solid { background: rgba(20, 12, 14, .95); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .nav.solid { background: var(--ink); backdrop-filter: none; -webkit-backdrop-filter: none; }
   .nav__links { visibility: hidden; transition: transform var(--t-med) var(--ease), visibility 0s var(--t-med); }
   .nav__links.open { visibility: visible; transition: transform var(--t-med) var(--ease), visibility 0s; }
+}
+
+/* ---------- law-identity imagery (v3) ---------- */
+.approach { gap: var(--s-3); }
+.approach li { position: relative; }
+.shot { aspect-ratio: 4/5; overflow: hidden; border-radius: var(--radius); margin-bottom: 1.4rem; background: var(--ink-3); }
+.shot img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s var(--ease); }
+.approach li:hover .shot img { transform: scale(1.07); }
+.approach li:nth-child(even) { margin-top: clamp(0rem, 5vw, 4.5rem); }
+.js .shot { clip-path: inset(100% 0 0 0); }
+
+.impact { overflow: hidden; }
+.impact__img { position: absolute; inset: -8% 0; background: right center/cover no-repeat; opacity: .5; -webkit-mask-image: linear-gradient(to right, transparent 30%, #000 85%); mask-image: linear-gradient(to right, transparent 30%, #000 85%); pointer-events: none; }
+[dir='rtl'] .impact__img { transform: scaleX(-1); }
+.impact .wrap { position: relative; }
+
+.card--photo { min-height: 26rem; background: var(--ink); isolation: isolate; }
+.card__img { position: absolute; inset: 0; background: center/cover no-repeat; opacity: .7; transition: opacity var(--t-med) var(--ease), transform 1.4s var(--ease); z-index: -2; }
+.card--photo::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(20,12,14,.95) 12%, rgba(20,12,14,.25) 70%); z-index: -1; transition: background var(--t-med); }
+.card--photo:hover { background: var(--ink); }
+.card--photo:hover .card__img { opacity: .95; transform: scale(1.08); }
+.card--photo:hover::before { background: linear-gradient(to top, rgba(91,34,43,.92) 10%, rgba(91,34,43,.15) 75%); }
+.card--photo .card__n { -webkit-text-stroke-color: var(--bone); }
+
+.peek { position: fixed; top: 0; left: 0; width: 21rem; aspect-ratio: 16/10; margin: -6.5rem 1.5rem; z-index: 60; pointer-events: none; overflow: hidden; border-radius: var(--radius); clip-path: inset(50% 0 50% 0); transition: clip-path var(--t-med) var(--ease); box-shadow: 0 30px 60px rgba(20,12,14,.3); }
+[dir='rtl'] .peek { margin-inline: 1.5rem; translate: -24rem 0; }
+.peek.on { clip-path: inset(0); }
+.peek img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.15); transition: transform 1.2s var(--ease); }
+.peek.on img { transform: none; }
+@media (hover: none), (pointer: coarse), (max-width: 900px) { .peek { display: none; } }
+@media (max-width: 900px) {
+  .approach li:nth-child(even) { margin-top: 0; }
+  .shot { aspect-ratio: 1; }
+  .card--photo { min-height: 18rem; }
+  .impact__img { opacity: .3; -webkit-mask-image: linear-gradient(to bottom, #000, transparent 60%); mask-image: linear-gradient(to bottom, #000, transparent 60%); }
+}
+
+@media (max-width: 900px) {
+  .nav__links { opacity: 0; pointer-events: none; }
+  .nav__links.open { opacity: 1; pointer-events: auto; }
 }
