@@ -1,4 +1,9 @@
 (() => {
+  // In-page links leave "#contact" etc. in the address, and a refresh then jumps to that section
+  // wherever you were. Drop the hash once it has done its job, so a refresh returns you to your place.
+  const cleanHash = () => { if (location.hash) history.replaceState(null, '', location.pathname + location.search); };
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) setTimeout(cleanHash, 0); });
+  window.addEventListener('load', () => setTimeout(cleanHash, 1500));
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const rtl = document.documentElement.dir === 'rtl';
