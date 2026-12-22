@@ -418,3 +418,18 @@ html.lenis, html.lenis body { height: auto; }
 @media (max-width: 480px) { .pane .btn { white-space: normal; max-width: 100%; text-align: start; } .pane .btn span { min-width: 0; } }
 @media (max-width: 400px) { .tabs { max-width: 100%; } .tabs button { padding-inline: .85rem; font-size: .8rem; white-space: nowrap; } }
 :lang(ur) .nav__links a { font-size: .86rem; }
+
+/* firm profile download */
+.dl { padding-block: var(--s-sec); background: var(--bg); color: var(--fg); }
+.dl__in { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.dl__btns { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: var(--s-5); }
+.dl .btn small { font: 400 .68rem/1 var(--font-mono); letter-spacing: .12em; opacity: .7; }
+.dl__cover { display: block; justify-self: center; width: min(100%, 21rem); rotate: 3deg; box-shadow: 0 30px 60px rgba(20, 12, 14, .28), 0 4px 10px rgba(20, 12, 14, .18); transition: rotate var(--t-med) var(--ease), translate var(--t-med) var(--ease); }
+[dir='rtl'] .dl__cover { rotate: -3deg; }
+.dl__cover img { display: block; width: 100%; height: auto; }
+@media (hover: hover) { .dl__cover:hover { rotate: 0deg; translate: 0 -8px; } }
+@media (max-width: 900px) { .dl__in { grid-template-columns: 1fr; } .dl__cover { width: min(70%, 16rem); order: -1; } .dl__btns .btn { width: 100%; justify-content: space-between; } }
+.dl .btn--solid { background: var(--oxblood); color: var(--bone); border-color: var(--oxblood); }
+.dl .btn--solid::before { background: var(--ink); }
+.dl .btn--solid:hover { color: var(--bone); border-color: var(--ink); }
+@media (max-width: 900px) { .dl__in { grid-template-columns: minmax(0, 1fr); } .dl__btns .btn { white-space: normal; text-align: start; } }
