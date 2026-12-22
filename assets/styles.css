@@ -379,3 +379,11 @@ a.big:hover { background-size: 100% 1px; color: var(--blush); }
 .fab { width: 3.6rem; height: 3.6rem; background: var(--bone); color: var(--oxblood); box-shadow: 0 10px 28px rgba(0, 0, 0, .35); }
 .fab:hover { background: var(--sand); }
 .fab svg { width: 1.9rem; height: 1.9rem; }
+
+/* header logo: large enough to read as the firm's mark */
+.mark { width: 5.2rem; }
+.nav { padding-block: .8rem; }
+.nav__name { font-size: .78rem; }
+.hero__eyebrow { top: 7rem; }
+.hero__line .dia:first-child { top: 6.4rem; }
+@media (max-width: 900px) { .mark { width: 4.2rem; } .pane, [dir='rtl'] .pane { padding-top: 6.5rem; } }
