@@ -157,7 +157,7 @@ button { background: none; border: 0; cursor: pointer; padding: 0; }
 .tabs__pill { position: absolute; top: .3rem; bottom: .3rem; inset-inline-start: .3rem; width: calc(50% - .3rem); background: var(--oxblood); border-radius: var(--radius-pill); transition: transform var(--t-med) var(--ease); }
 body[data-aud='ind'] .tabs__pill { transform: translateX(100%); }
 [dir='rtl'] body[data-aud='ind'] .tabs__pill { transform: translateX(-100%); }
-body[data-aud='biz'] [data-set-aud='biz'][role='tab'], body[data-aud='ind'] [data-set-aud='ind'][role='tab'] { color: var(--bone); }
+body[data-aud='biz'] .tabs [data-set-aud='biz'], body[data-aud='ind'] .tabs [data-set-aud='ind'] { color: var(--bone); }
 body[data-aud='biz'] [data-for='ind'], body[data-aud='ind'] [data-for='biz'] { display: none; }
 .areas { border-top: 1px solid var(--fg); }
 .area { border-bottom: 1px solid var(--rule); }
