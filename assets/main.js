@@ -118,6 +118,7 @@
   /* ----- smooth scroll on one clock with ScrollTrigger ----- */
   if (window.Lenis) {
     lenis = new Lenis();
+    window.__lenis = lenis; // the book viewer pauses page scroll while it is open
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
