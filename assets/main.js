@@ -243,15 +243,6 @@
     const cy = gsap.quickTo(cur, 'y', { duration: 0.35, ease: 'power3' });
     addEventListener('pointermove', (e) => { cur.classList.add('on'); cx(e.clientX); cy(e.clientY); });
     document.addEventListener('pointerover', (e) => cur.classList.toggle('big', !!e.target.closest('a, button, .pane')));
-    /* a photo follows the pointer along the practice list */
-    const peek = $('.peek'), peekImg = $('img', peek);
-    const px = gsap.quickTo(peek, 'x', { duration: 0.6, ease: 'power3' });
-    const py = gsap.quickTo(peek, 'y', { duration: 0.6, ease: 'power3' });
-    $$('.area__head').forEach((h) => {
-      h.addEventListener('pointerenter', () => { peekImg.src = peek.dataset.base + h.dataset.peek + '.jpg'; peek.classList.add('on'); });
-      h.addEventListener('pointermove', (e) => { px(e.clientX); py(e.clientY); });
-      h.addEventListener('pointerleave', () => peek.classList.remove('on'));
-    });
     $$('.card').forEach((c) => {
       c.addEventListener('pointermove', (e) => {
         const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
