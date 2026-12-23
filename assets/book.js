@@ -325,7 +325,9 @@
     };
     stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
 
-    let acc = 0, lastWheel = 0;
+    // one scroll gesture turns one page: a trackpad keeps sending events while it coasts, so stay
+    // locked until the stream pauses, or until a clearly stronger push shows a new swipe has begun
+    let acc = 0, locked = false, lastEvt = 0, lastMag = 0, turnedAt = 0;
     stage.addEventListener('wheel', (e) => {
       if (e.target.closest('.bk__thumbs')) return;
       e.preventDefault();
@@ -333,10 +335,13 @@
       if (e.ctrlKey || e.metaKey) { zoomTo(S.s * Math.exp(-e.deltaY * 0.012), p.x, p.y, false); return; }
       if (zoomed()) { S.x -= e.deltaX; S.y -= e.deltaY; clampPan(S); applyZoom(); return; }
       const horiz = Math.abs(e.deltaX) > Math.abs(e.deltaY);
-      acc += horiz ? e.deltaX * (rtl ? -1 : 1) : e.deltaY;
-      const now = performance.now();
-      if (Math.abs(acc) > 50 && now - lastWheel > 520) { go(acc > 0 ? 1 : -1); lastWheel = now; acc = 0; }
-      else if (now - lastWheel > 900) lastWheel = now - 520;
+      const d = (horiz ? e.deltaX * (rtl ? -1 : 1) : e.deltaY) * (e.deltaMode === 1 ? 30 : 1), mag = Math.abs(d), now = performance.now();
+      if (now - lastEvt > 180) { locked = false; acc = 0; }
+      else if (locked && now - turnedAt > 450 && mag > 14 && mag > lastMag * 2) { locked = false; acc = 0; }
+      lastEvt = now; lastMag = mag;
+      if (locked) return;
+      acc += d;
+      if (Math.abs(acc) > 40) { go(acc > 0 ? 1 : -1); locked = true; turnedAt = now; acc = 0; }
     }, { passive: false });
     // Safari trackpad pinch
     let gs = 1;
