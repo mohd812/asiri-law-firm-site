@@ -226,8 +226,7 @@
     if (!from || from === to) return p || 1;
     if (p <= 1) return 1;
     if (p >= ED[from].n) return ED[to].n;
-    const single = from === 'bi' ? Math.floor(p / 2) + 1 : p;      // bilingual pairs each page: Arabic then English
-    return clamp(to === 'bi' ? single * 2 - (from === 'en' ? 1 : 2) : single, 1, ED[to].n);
+    return clamp(p, 1, ED[to].n);                                  // editions share one page order
   }
   function setEdition(e, page) {
     const prev = ed;
