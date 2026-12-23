@@ -10,7 +10,7 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const pad = (n) => String(n).padStart(2, '0');
-  const src = (e, p, size) => `${D.base}assets/book/${e}/${pad(p)}-${size}.webp?v=${D.v}`;
+  const src = (e, p, size) => `${D.base}assets/book/${e}/${spread ? 's/' : ''}${pad(p)}-${size}.webp?v=${D.v}`  // wide screens show the facing-spread design;
   const RATIO = 595 / 842, MAX_ZOOM = 4;
   const root = document.documentElement;
   const coverImg = () => $('.dl__cover img');
@@ -107,7 +107,7 @@
     f.dataset.p = p;
     f.style.backgroundImage = `url(${src(ed, p, 't')})`;
     // rows of the contents page jump to their page
-    const hot = (ED[ed].links[p] || []).map(([x, y, w, h, t]) => `<span class="bk__hot" data-go="${t}" style="left:${x * 100}%;top:${y * 100}%;width:${w * 100}%;height:${h * 100}%"></span>`).join('');
+    const hot = (ED[ed].links[spread ? 's' : 'p'][p] || []).map(([x, y, w, h, t]) => `<span class="bk__hot" data-go="${t}" style="left:${x * 100}%;top:${y * 100}%;width:${w * 100}%;height:${h * 100}%"></span>`).join('');
     f.innerHTML = `<img alt="" draggable="false" decoding="async">${hot}<i class="bk__shade"></i>`;
     return f;
   }
@@ -157,7 +157,11 @@
     pre.src = src(ed, +f.dataset.p, want);
   }
 
+  // which sides of the open book hold pages once k leaves are turned
+  const shadows = (kk) => { bookEl.classList.toggle('sh-l', rtl ? kk < maxK : kk > 0); bookEl.classList.toggle('sh-r', rtl ? kk > 0 : kk < maxK); };
+
   function settle() {
+    shadows(k);
     leaves.forEach((leaf, i) => {
       const near = i >= k - 2 && i <= k + 1;
       leaf.style.display = near ? '' : 'none';
@@ -193,6 +197,7 @@
     if (t < 0 || t > maxK) return false;
     const i = dir > 0 ? k : k - 1;
     leaves[i].style.visibility = '';
+    shadows(t);
     tw(shift, { x: shiftFor(t) }, 0.8, 'power2.inOut', applyShift);
     animateLeaf(i, from == null ? (dir > 0 ? 0 : 1) : from, dir > 0 ? 1 : 0, () => { k = t; settle(); });
     return true;
@@ -247,10 +252,10 @@
 
   function showThumbs(on) {
     if (!thumbsEl) return;
-    if (on && thumbsFor !== ed) {
+    if (on && thumbsFor !== ed + spread) {
       thumbsEl.dir = rtl ? 'rtl' : 'ltr';
       thumbsEl.innerHTML = Array.from({ length: N }, (_, i) => `<button type="button" data-p="${i + 1}"><img loading="lazy" alt="" src="${src(ed, i + 1, 't')}" width="240" height="340"><span>${i + 1}</span></button>`).join('');
-      thumbsFor = ed; settle();
+      thumbsFor = ed + spread; settle();
     }
     thumbsEl.hidden = !on;
     $('[data-act="thumbs"]', el).setAttribute('aria-expanded', String(on));
@@ -447,6 +452,7 @@
     const io = new IntersectionObserver((en) => {
       if (!en.some((x) => x.isIntersecting)) return;
       io.disconnect();
+      if (!isOpen) spread = innerWidth >= 760 && innerWidth / innerHeight > 1.2;   // the design this screen will open in
       [1, 2, 3].forEach((p) => { new Image().src = src(D.lang, p, 'm'); });
     }, { rootMargin: '300px' });
     io.observe(sec);

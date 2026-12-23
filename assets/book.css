@@ -24,11 +24,19 @@ html.bk-solid body > :not(.bk) { visibility: hidden; }
 .bk--zoomed .bk__stage { cursor: move; }
 .bk__zoom { position: absolute; inset: 0; display: grid; place-items: center; transform-origin: 0 0; }
 .bk__book { position: relative; }
+/* the book's shadow on the desk: one soft shadow per side, behind the pages, that never crosses the spine.
+   It fades in and out as a side gains or loses its pages, so nothing jumps while a page turns. */
+.bk__book::before, .bk__book::after { content: ''; position: absolute; top: 0; bottom: 0; width: 50%; box-shadow: 0 14px 34px rgba(0, 0, 0, .45); opacity: 0; transition: opacity .7s var(--ease-io); pointer-events: none; }
+.bk__book::before { left: 0; clip-path: inset(-70px 0 -70px -70px); }
+.bk__book::after { left: 50%; clip-path: inset(-70px -70px -70px 0); }
+.bk__book.sh-l::before, .bk__book.sh-r::after { opacity: 1; }
+.bk--single .bk__book::before { display: none; }
+.bk--single .bk__book::after { left: 0; width: 100%; clip-path: none; opacity: 1; }
 .bk__leaf { position: absolute; top: 0; left: 0; width: 100%; height: 100%; transform-origin: 0 50%; }
 .bk--rtl .bk__leaf { transform-origin: 100% 50%; }
 .bk--spread .bk__leaf { width: 50%; left: 50%; }
 .bk--spread.bk--rtl .bk__leaf { left: 0; }
-.bk__face { position: absolute; inset: 0; overflow: hidden; background: var(--bone) center/cover no-repeat; box-shadow: 0 14px 34px rgba(0, 0, 0, .45); }
+.bk__face { position: absolute; inset: 0; overflow: hidden; background: var(--bone) center/cover no-repeat; }
 /* each leaf carries its own perspective and shows one side at a time, so nothing depends on back-face culling */
 .bk__face--back { transform: scaleX(-1); }
 .bk__leaf:not(.is-over) .bk__face--back, .bk__leaf.is-over .bk__face--front { visibility: hidden; }
