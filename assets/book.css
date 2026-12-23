@@ -1,5 +1,7 @@
 /* firm profile book viewer */
 html.bk-open { overflow: hidden; }
+/* once the viewer covers the screen, the page behind it (marquees, cursor trail) stops painting */
+html.bk-solid body > :not(.bk) { visibility: hidden; }
 .bk { position: fixed; inset: 0; z-index: 80; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100vh; height: 100dvh; color: var(--bone); -webkit-user-select: none; user-select: none; overscroll-behavior: contain; }
 .bk[hidden], .bk [hidden] { display: none !important; }
 .bk__bg { position: absolute; inset: 0; z-index: -1; background: radial-gradient(120% 90% at 50% 38%, #2c181c 0%, var(--ink) 72%); }
@@ -26,7 +28,7 @@ html.bk-open { overflow: hidden; }
 .bk--rtl .bk__leaf { transform-origin: 100% 50%; }
 .bk--spread .bk__leaf { width: 50%; left: 50%; }
 .bk--spread.bk--rtl .bk__leaf { left: 0; }
-.bk__face { position: absolute; inset: 0; overflow: hidden; background: var(--bone) center/cover no-repeat; box-shadow: 0 24px 60px rgba(0, 0, 0, .5); }
+.bk__face { position: absolute; inset: 0; overflow: hidden; background: var(--bone) center/cover no-repeat; box-shadow: 0 14px 34px rgba(0, 0, 0, .45); }
 /* each leaf carries its own perspective and shows one side at a time, so nothing depends on back-face culling */
 .bk__face--back { transform: scaleX(-1); }
 .bk__leaf:not(.is-over) .bk__face--back, .bk__leaf.is-over .bk__face--front { visibility: hidden; }
@@ -35,7 +37,7 @@ html.bk-open { overflow: hidden; }
 /* soft fold at the spine, and a shade that deepens while a page is in the air */
 .bk--spread .bk__face--front::after, .bk--spread.bk--rtl .bk__face--back::after { background: linear-gradient(to right, rgba(20, 12, 14, .26), rgba(20, 12, 14, 0) 8%); }
 .bk--spread .bk__face--back::after, .bk--spread.bk--rtl .bk__face--front::after { background: linear-gradient(to left, rgba(20, 12, 14, .26), rgba(20, 12, 14, 0) 8%); }
-.bk__shade { background: rgba(20, 12, 14, .9); opacity: var(--sh, 0); }
+.bk__shade { background: rgba(20, 12, 14, .9); opacity: 0; will-change: opacity; }
 .bk__hot { position: absolute; cursor: pointer; border-radius: 2px; transition: background var(--t-fast); }
 @media (hover: hover) { .bk__hot:hover { background: rgba(91, 34, 43, .1); } }
 

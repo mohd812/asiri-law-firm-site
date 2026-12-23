@@ -141,7 +141,9 @@
     leaf.classList.toggle('is-over', spread && p >= 0.5);
     leaf.style.zIndex = lifted ? 999 : (p ? i + 1 : leaves.length - i);
     leaf.style.opacity = spread ? '' : (p > 0.75 ? String(Math.max(0, 1 - (p - 0.75) / 0.25)) : '');
-    leaf.style.setProperty('--sh', (Math.sin(p * Math.PI) * 0.24).toFixed(3));
+    // the shade is its own layer, so changing it never repaints the page image
+    const sh = (Math.sin(p * Math.PI) * 0.24).toFixed(3);
+    if (leaf._sh !== sh) { leaf._sh = sh; (leaf._shades || (leaf._shades = $$('.bk__shade', leaf))).forEach((n) => { n.style.opacity = sh; }); }
   }
 
   function loadFace(f, hi) {
@@ -149,7 +151,9 @@
     if (img.dataset.q === 'l' || img.dataset.q === want || img.dataset.w === want) return;
     img.dataset.w = want;
     const pre = new Image();
-    pre.onload = () => { if (img.dataset.q !== 'l') { img.src = pre.src; img.dataset.q = want; } };
+    // decode off the main thread first, so a page never decodes in the middle of a turn
+    const put = () => { if (img.dataset.q !== 'l') { img.src = pre.src; img.dataset.q = want; if (img.decode) img.decode().catch(() => {}); } };
+    pre.onload = () => (pre.decode ? pre.decode().then(put, put) : put());
     pre.src = src(ed, +f.dataset.p, want);
   }
 
@@ -381,11 +385,13 @@
   const chrome = () => $$('.bk__top,.bk__bar,.bk__nav', el);
   const tilt = () => (document.dir === 'rtl' ? -3 : 3);
 
+  let solidTimer = 0;
   function open(e) {
     if (e) e.preventDefault();
     if (isOpen) return;
     if (!el) create();
     isOpen = true; lastFocus = document.activeElement;
+    clearTimeout(solidTimer); solidTimer = setTimeout(() => root.classList.add('bk-solid'), 1300); // then the page behind stops painting
     el.hidden = false; root.classList.add('bk-open');
     if (window.__lenis) window.__lenis.stop();
     ed = null; setEdition(D.lang, 1);
@@ -411,6 +417,7 @@
   function close(fromHistory) {
     if (!isOpen) return;
     isOpen = false;
+    clearTimeout(solidTimer); root.classList.remove('bk-solid');
     if (flip) flip.finish();
     clearTimeout(hintTimer); hint.classList.remove('is-on');
     if (document.fullscreenElement) document.exitFullscreen();
