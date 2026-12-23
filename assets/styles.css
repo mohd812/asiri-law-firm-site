@@ -52,8 +52,8 @@ button { background: none; border: 0; cursor: pointer; padding: 0; }
 .grain { position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .09; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 .spine { position: fixed; top: 0; bottom: 0; inset-inline-start: calc(var(--gutter) / 2); width: 1px; z-index: 40; background: rgba(168, 116, 124, .28); pointer-events: none; }
 .spine .dia { position: absolute; top: 0; left: 50%; width: 9px; height: 9px; margin: -4px; color: var(--mauve); transform: translateY(calc(var(--p, 0) * (100vh - 9px))) rotate(45deg); }
-.cursor { position: fixed; top: 0; left: 0; width: 10px; height: 10px; margin: -5px; z-index: 95; background: #fff; mix-blend-mode: difference; pointer-events: none; rotate: 45deg; opacity: 0; transition: scale var(--t-fast) var(--ease), opacity var(--t-fast); }
-.cursor.on { opacity: 1; } .cursor.big { scale: 2.4; }
+.cursor { position: fixed; top: 0; left: 0; width: 6px; height: 6px; margin: -3px; z-index: 95; background: #fff; mix-blend-mode: difference; pointer-events: none; rotate: 45deg; opacity: 0; transition: scale var(--t-fast) var(--ease), opacity var(--t-fast); }
+.cursor.on { opacity: .85; } .cursor.big { scale: 1.8; }
 @media (hover: none), (pointer: coarse) { .cursor { display: none; } }
 
 /* ---------- nav ---------- */
