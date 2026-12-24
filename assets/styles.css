@@ -19,12 +19,12 @@ button { background: none; border: 0; cursor: pointer; padding: 0; }
 .sec { padding-block: var(--s-sec); position: relative; }
 .dia { display: inline-block; width: .5em; height: .5em; background: currentColor; transform: rotate(45deg); flex: none; }
 .eyebrow { display: flex; align-items: center; gap: .9rem; font: 400 var(--fs-label)/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: var(--s-4); }
-:is(:lang(ar), :lang(ur), :lang(hi)) .eyebrow { font-family: var(--font-body); letter-spacing: 0; font-size: .85rem; }
+:is(:lang(ar), :lang(ur), :lang(hi), :lang(bn)) .eyebrow { font-family: var(--font-body); letter-spacing: 0; font-size: .85rem; }
 .eyebrow__n { color: var(--accent); font-family: var(--font-mono); }
 .eyebrow__l { width: 3rem; height: 1px; background: var(--rule); }
 .h2, .h3, .display, .pane__t, .statement { font-family: var(--font-display); font-weight: var(--display-weight); line-height: var(--display-lh); letter-spacing: var(--display-track); text-wrap: balance; }
 .h2 { font-size: var(--fs-h2); max-width: 18ch; }
-:is(:lang(ar), :lang(ur), :lang(hi)) .h2 { max-width: 22ch; }
+:is(:lang(ar), :lang(ur), :lang(hi), :lang(bn)) .h2 { max-width: 22ch; }
 .h3 { font-size: var(--fs-h3); }
 .display { font-size: var(--fs-display); max-width: 14ch; }
 .lead { font-size: var(--fs-lead); color: var(--muted); max-width: 46ch; margin-top: var(--s-3); font-weight: 300; }
@@ -96,18 +96,18 @@ button { background: none; border: 0; cursor: pointer; padding: 0; }
 .pane--ind .pane__label { color: var(--oxblood); }
 .pane__t { font-size: var(--fs-hero); }
 .ln { display: block; overflow: hidden; padding-block: .08em; }
-:is(:lang(ar), :lang(ur), :lang(hi)) .ln { padding-block: .2em; margin-block: -.2em; }
+:is(:lang(ar), :lang(ur), :lang(hi), :lang(bn)) .ln { padding-block: .2em; margin-block: -.2em; }
 .ln__i { display: block; }
 .pane__t .ln:last-child .ln__i { font-style: italic; color: var(--blush); }
 .pane--ind .pane__t .ln:last-child .ln__i { color: var(--oxblood); }
-:is(:lang(ar), :lang(ur), :lang(hi)) .pane__t .ln:last-child .ln__i { font-style: normal; font-weight: 300; }
+:is(:lang(ar), :lang(ur), :lang(hi), :lang(bn)) .pane__t .ln:last-child .ln__i { font-style: normal; font-weight: 300; }
 .pane__sub { margin: 1.6rem 0 2.2rem; max-width: 34ch; font-size: var(--fs-lead); font-weight: 300; opacity: .8; }
 .hero__line { position: absolute; top: 0; bottom: 0; left: var(--x); width: 1px; background: var(--mauve); z-index: 3; pointer-events: none; }
 .hero__line .dia { position: absolute; left: 50%; width: 11px; height: 11px; margin-left: -5.5px; color: var(--mauve); top: 5.2rem; }
 .hero__line .dia:nth-child(2) { top: auto; bottom: 2.2rem; }
 .hero__knob { position: absolute; bottom: 4.2rem; left: 50%; translate: -50% 0; white-space: nowrap; font-size: .74rem; padding: .5rem 1rem; border-radius: var(--radius-pill); background: var(--oxblood); color: var(--bone); letter-spacing: .03em; }
 .hero__eyebrow { position: absolute; top: 5.6rem; inset-inline-start: calc(var(--gutter) + 1.5rem); z-index: 2; font: 400 var(--fs-label)/1 var(--font-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); pointer-events: none; }
-:is(:lang(ar), :lang(ur), :lang(hi)) .hero__eyebrow { font-family: var(--font-body); letter-spacing: 0; font-size: .82rem; }
+:is(:lang(ar), :lang(ur), :lang(hi), :lang(bn)) .hero__eyebrow { font-family: var(--font-body); letter-spacing: 0; font-size: .82rem; }
 .hero__scroll { position: absolute; bottom: 2rem; inset-inline-start: calc(var(--gutter) + 1.5rem); z-index: 2; font-size: .78rem; color: var(--muted); display: flex; align-items: center; gap: .8rem; pointer-events: none; }
 .hero__scroll i { width: 3rem; height: 1px; background: currentColor; transform-origin: left; animation: pulse 2.4s var(--ease-io) infinite; }
 @keyframes pulse { 0% { transform: scaleX(0); } 60%, 100% { transform: scaleX(1); opacity: 0; } }
@@ -418,7 +418,7 @@ html.lenis, html.lenis body { height: auto; }
 @media (max-width: 480px) { .pane .btn { white-space: normal; max-width: 100%; text-align: start; } .pane .btn span { min-width: 0; } }
 @media (max-width: 400px) { .tabs { max-width: 100%; } .tabs button { padding-inline: .85rem; font-size: .8rem; white-space: nowrap; } }
 :lang(ur) .nav__links a { font-size: .86rem; }
-:lang(hi) body { line-height: 1.85; }
+:is(:lang(hi), :lang(bn)) body { line-height: 1.85; }
 
 /* firm profile download */
 .dl { padding-block: var(--s-sec); background: var(--bg); color: var(--fg); }
@@ -438,3 +438,11 @@ html.lenis, html.lenis body { height: auto; }
 :is(.nav__lang, .bk__eds button):is(:lang(ar), :lang(ur)) { font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; }
 :is(.nav__lang, .bk__eds button):lang(en) { font-family: 'IBM Plex Sans', system-ui, sans-serif; }
 :is(.nav__lang, .bk__eds button):lang(hi) { font-family: 'Noto Sans Devanagari', system-ui, sans-serif; }
+:is(.nav__lang, .bk__eds button):lang(bn) { font-family: 'Noto Sans Bengali', system-ui, sans-serif; }
+/* five languages in the bar: between the phone menu and a wide screen, keep every label on one line */
+.nav__links a, .nav .btn { white-space: nowrap; }
+@media (min-width: 901px) and (max-width: 1280px) {
+  .nav { gap: 1.1rem; } .nav__name { display: none; }
+  .nav__links { gap: 1.1rem; font-size: .86rem; } .nav__langs { gap: .7rem; }
+}
+@media (min-width: 901px) and (max-width: 1100px) { .nav .btn { display: none; } }
